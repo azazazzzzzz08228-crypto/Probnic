@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кафе «Бастау»</title>
+<meta name="claude:search" content="Пробный сайт-визитка вымышленного кафе «Бастау»: название, часы работы, меню с ценами и контакты. Страница показывает, как выглядит простой сайт для небольшого кафе. Светлый дизайн с голубым и шафрановым акцентами, есть тёмная тема.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F7F8; --surface:#FFFFFF; --ink:#14272E; --muted:#51666E;
+  --sky:#1F7FA6; --sun:#F0B429; --on-sky:#FFFFFF; --line:#B9CBD1;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1D22; --surface:#172A31; --ink:#E9F2F4; --muted:#9FB4BB;
+    --sky:#5BB6DB; --sun:#F0B429; --on-sky:#0F1D22; --line:#34505A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1D22; --surface:#172A31; --ink:#E9F2F4; --muted:#9FB4BB;
+  --sky:#5BB6DB; --sun:#F0B429; --on-sky:#0F1D22; --line:#34505A;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Unbounded","Arial Black",system-ui,sans-serif;margin:0;line-height:1.1}
+
+.hero{padding:48px 0 40px}
+.hero h1{font-size:clamp(46px,16vw,84px);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:30ch;margin:16px 0 0;font-size:19px;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:15px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;
+  background:var(--sky);color:var(--on-sky)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.board{background:var(--surface);border-top:6px solid var(--sun);padding:36px 0 28px}
+.board h2{font-size:26px;margin-bottom:6px}
+.board h3{margin:28px 0 8px;font-size:18px;font-weight:600;color:var(--sky)}
+.row{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.row .price{font-weight:600;white-space:nowrap}
+.row small{display:block;color:var(--muted);font-size:14px}
+
+.info{padding:40px 0 24px}
+.info h2{font-size:26px;margin-bottom:16px}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
+.info dt{color:var(--muted)}
+.info dd{margin:0;font-weight:500}
+.info a{color:var(--sky)}
+footer{padding:20px 0 36px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .6s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Бастау</h1>
+    <p>Кофе, горячая выпечка и обеды рядом с домом.</p>
+    <div class="status"><i></i>Открыто ежедневно с 8:00 до 22:00</div>
+    <div class="btns">
+      <a class="btn" href="tel:+77000000000">Позвонить</a>
+      <a class="btn alt" href="#menu">Смотреть меню</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="board" id="menu">
+  <div class="wrap">
+    <h2>Меню</h2>
+
+    <h3>Кофе и чай</h3>
+    <div class="row"><span>Американо</span><span class="dots"></span><span class="price">800 ₸</span></div>
+    <div class="row"><span>Капучино</span><span class="dots"></span><span class="price">1 100 ₸</span></div>
+    <div class="row"><span>Чай с чабрецом</span><span class="dots"></span><span class="price">700 ₸</span></div>
+
+    <h3>Выпечка</h3>
+    <div class="row"><span>Самса с говядиной<small>Из печи, каждый день</small></span><span class="dots"></span><span class="price">650 ₸</span></div>
+    <div class="row"><span>Баурсаки, порция</span><span class="dots"></span><span class="price">900 ₸</span></div>
+    <div class="row"><span>Чизкейк</span><span class="dots"></span><span class="price">1 600 ₸</span></div>
+
+    <h3>Обеды</h3>
+    <div class="row"><span>Лагман</span><span class="dots"></span><span class="price">2 200 ₸</span></div>
+    <div class="row"><span>Плов<small>Только до 16:00</small></span><span class="dots"></span><span class="price">2 400 ₸</span></div>
+    <div class="row"><span>Бизнес-ланч<small>Суп, второе и напиток</small></span><span class="dots"></span><span class="price">2 900 ₸</span></div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="wrap">
+    <h2>Как нас найти</h2>
+    <dl>
+      <dt>Адрес</dt><dd>ул. Примерная, 1, Кентау</dd>
+      <dt>Телефон</dt><dd><a href="tel:+77000000000">+7 700 000 00 00</a></dd>
+      <dt>Часы</dt><dd>Каждый день, 8:00–22:00</dd>
+      <dt>Instagram</dt><dd>@bastau.cafe</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Пробный сайт. Название, адрес, телефон и цены вымышленные.</div>
+</footer>
+
+</body>
+</html>
